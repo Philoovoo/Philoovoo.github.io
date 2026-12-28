@@ -17,8 +17,21 @@ h2{font-size:17px;border-bottom:2px solid #111;padding-bottom:6px;margin:28px 0 
 .hide{display:none}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .nav button{border-color:#999}.prog{color:#666;font-size:13px}
 .toc{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}.toc a{color:#111}
+.nums{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0}.nums button{padding:7px 0}
 .mark{font-size:12px;border:1px solid #999;padding:1px 7px;margin-left:8px;color:#555}
-@media(max-width:600px){.paper{padding:18px 16px}}
+@media(max-width:600px){
+ header{padding:8px 12px}header b{font-size:15px}
+ header button{padding:5px 12px;font-size:13px}
+ main{padding:10px 8px 40px}.paper{padding:18px 16px}
+ h1{font-size:19px}.sub{margin-bottom:14px}
+ .qt{font-size:16px}.orig{font-size:15px;line-height:1.75}
+ .script{font-size:15px;line-height:1.85}
+ .nav{gap:6px;margin:12px 0}
+ .nav button{flex:1 1 auto;padding:9px 6px;font-size:14px;white-space:nowrap}
+ .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+ .nums button{padding:9px 0;font-size:14px}
+ h2{font-size:16px;margin:22px 0 10px}
+}
 </style></head><body>
 <header><b>旅游礼仪与沟通</b>
 <button id="bm" class="on" onclick="setMode('bei')">背题模式</button>
@@ -52,7 +65,7 @@ function render(){const app=document.getElementById('app');
  <button onclick="move(-1)">上一题</button><button onclick="move(1)">下一题</button>
  <button onclick="rand()">随机抽题</button>
  <button onclick="mark('ok')">已掌握</button><button onclick="mark('bad')">还不熟</button></div>
- <div class="nav">${all.map(x=>`<button onclick="jump(${x.n})" style="${x.n===q.n?'background:#111;color:#fff':''}">${x.n}</button>`).join('')}</div>`}
+ <div class="nums">${all.map(x=>`<button onclick="jump(${x.n})" style="${x.n===q.n?'background:#111;color:#fff':''}">${x.n}</button>`).join('')}</div>`}
  h+=`<div class="nav"><button onclick="onlyBad=!onlyBad;idx=0;show=false;render()">${onlyBad?'看全部题目':'只看还不熟'}</button>
  <button onclick="if(confirm('重置进度？')){marks={};save();render()}">重置进度</button></div>`;
  app.innerHTML=h}
